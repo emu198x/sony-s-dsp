@@ -130,3 +130,18 @@ fn a_snapshot_resumes_identically() {
     assert_eq!(SDsp::default().step(), 0);
     assert_eq!(SAMPLE_RATE, 32_000);
 }
+
+#[test]
+fn draining_gives_the_same_samples_and_keeps_the_memory() {
+    let mut dsp = playing();
+    dsp.write(0x4C, 0x01);
+    let mut copy = dsp.clone();
+    for _ in 0..200 * u32::from(STEPS_PER_SAMPLE) {
+        dsp.tick();
+        copy.tick();
+    }
+    let drained: Vec<_> = dsp.drain_samples().collect();
+    assert_eq!(drained.len(), 200);
+    assert_eq!(drained, copy.take_samples());
+    assert!(dsp.samples.is_empty() && dsp.samples.capacity() >= 200);
+}
