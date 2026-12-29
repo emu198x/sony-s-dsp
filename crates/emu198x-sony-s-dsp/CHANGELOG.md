@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2](https://github.com/emu198x/sony-s-dsp/compare/emu198x-sony-s-dsp-v0.1.1...emu198x-sony-s-dsp-v0.1.2) - 2026-12-29
+
+### Added
+
+- hand over samples without giving up their memory
+
 ## [0.1.1] - 2026-11-30
 
 ### Changed
