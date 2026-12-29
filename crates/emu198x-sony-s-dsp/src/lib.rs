@@ -376,6 +376,13 @@ impl SDsp {
         std::mem::take(&mut self.samples)
     }
 
+    /// The samples [`Self::take_samples`] returns, handed over in place. The
+    /// DSP keeps the memory they were in, so a host on an audio thread that
+    /// calls this regularly makes no allocations once playing.
+    pub fn drain_samples(&mut self) -> std::vec::Drain<'_, (i16, i16)> {
+        self.samples.drain(..)
+    }
+
     /// Run one step: one SPC700 cycle's worth of DSP work.
     pub fn tick(&mut self) {
         match self.step {
